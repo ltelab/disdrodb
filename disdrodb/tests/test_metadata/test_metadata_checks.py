@@ -42,57 +42,69 @@ from disdrodb.utils.yaml import read_yaml, write_yaml
 
 def test_check_station_metadata_geolocation():
     # Test missing longitude and latitude
-    metadata = {"platform_type": "fixed"}
+    metadata = {"altitude": 100, "platform_type": "fixed"}
     with pytest.raises(ValueError):
         check_station_metadata_geolocation(metadata)
 
     # Test non-numeric longitude
-    metadata = {"longitude": "not_a_number", "latitude": 20, "platform_type": "fixed"}
+    metadata = {"longitude": "not_a_number", "latitude": 20, "altitude": 100, "platform_type": "fixed"}
     with pytest.raises(TypeError):
         check_station_metadata_geolocation(metadata)
 
     # Test non-numeric latitude
-    metadata = {"longitude": 10, "latitude": "not_a_number", "platform_type": "fixed"}
+    metadata = {"longitude": 10, "latitude": "not_a_number", "altitude": 100, "platform_type": "fixed"}
+    with pytest.raises(TypeError):
+        check_station_metadata_geolocation(metadata)
+
+    # Test non-numeric altitude
+    metadata = {"longitude": 10, "latitude": 20, "altitude": "not_a_number", "platform_type": "fixed"}
     with pytest.raises(TypeError):
         check_station_metadata_geolocation(metadata)
 
     # Test mobile platform with wrong coordinates
-    metadata = {"longitude": 10, "latitude": 20, "platform_type": "mobile"}
+    metadata = {"longitude": 10, "latitude": 20, "altitude": 100, "platform_type": "mobile"}
     with pytest.raises(ValueError):
         check_station_metadata_geolocation(metadata)
 
     # Test fixed platform with missing latitude
-    metadata = {"longitude": 10, "latitude": -9999, "platform_type": "fixed"}
+    metadata = {"longitude": 10, "latitude": -9999, "altitude": 100, "platform_type": "fixed"}
     with pytest.raises(ValueError):
         check_station_metadata_geolocation(metadata)
 
     # Test fixed platform with missing longitude
-    metadata = {"longitude": -9999, "latitude": 20, "platform_type": "fixed"}
+    metadata = {"longitude": -9999, "latitude": 20, "altitude": 100, "platform_type": "fixed"}
     with pytest.raises(ValueError):
         check_station_metadata_geolocation(metadata)
 
     # Test invalid longitude value
-    metadata = {"longitude": 200, "latitude": 20, "platform_type": "fixed"}
+    metadata = {"longitude": 200, "latitude": 20, "altitude": 100, "platform_type": "fixed"}
     with pytest.raises(ValueError):
         check_station_metadata_geolocation(metadata)
 
     # Test invalid latitude value
-    metadata = {"longitude": 10, "latitude": -100, "platform_type": "fixed"}
+    metadata = {"longitude": 10, "latitude": -100, "altitude": 100, "platform_type": "fixed"}
     with pytest.raises(ValueError):
         check_station_metadata_geolocation(metadata)
 
     # Test valid metadata
-    metadata = {"longitude": 10, "latitude": 20, "platform_type": "fixed"}
+    metadata = {"longitude": 10, "latitude": 20, "altitude": 100, "platform_type": "fixed"}
     assert check_station_metadata_geolocation(metadata) is None
 
-    # Test geolocation set to be None
-    metadata = {"longitude": None, "latitude": 20, "platform_type": "fixed"}
+    # Test geolocation set to None
+    metadata = {"longitude": None, "latitude": 20, "altitude": 100, "platform_type": "fixed"}
     with pytest.raises(ValueError):
         check_station_metadata_geolocation(metadata)
 
-    metadata = {"longitude": 20, "latitude": None, "platform_type": "fixed"}
+    metadata = {"longitude": 20, "latitude": None, "altitude": 100, "platform_type": "fixed"}
     with pytest.raises(ValueError):
         check_station_metadata_geolocation(metadata)
+
+    # Test geolocation set to an empty string
+    for coordinate in ["longitude", "latitude", "altitude"]:
+        metadata = {"longitude": 10, "latitude": 20, "altitude": 100, "platform_type": "fixed"}
+        metadata[coordinate] = ""
+        with pytest.raises(TypeError):
+            check_station_metadata_geolocation(metadata)
 
 
 def test_identify_empty_metadata_keys(tmp_path, capsys):
