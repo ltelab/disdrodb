@@ -646,7 +646,8 @@ class LognormalPSD(XarrayPSD):
                 [
                     f"{self.name}\n",
                     f"$N_t= {self.Nt:.2f}$\n",
-                    f"$\\sigma = {self.sigma:.2f}$\n" f"$\\mu = {self.mu:.2f}$\n\n",
+                    f"$\\sigma = {self.sigma:.2f}$\n"
+                    f"$\\mu = {self.mu:.2f}$\n\n",
                 ],
             )
         else:
