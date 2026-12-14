@@ -381,14 +381,14 @@ class TestEnsureSampleIntervalInSeconds:
         sample_interval = xr.DataArray([4.0, np.nan], dims="time")
         interval = ensure_sample_interval_in_seconds(sample_interval)
         assert isinstance(interval, xr.DataArray)
-        assert interval.dtype.kind in ("f")
+        assert interval.dtype.kind in "f"
         np.testing.assert_array_equal(interval.to_numpy(), np.array([4.0, np.nan]))
 
         # Test only NaN
         sample_interval = xr.DataArray([np.nan, np.nan], dims="time")
         interval = ensure_sample_interval_in_seconds(sample_interval)
         assert isinstance(interval, xr.DataArray)
-        assert interval.dtype.kind in ("f")
+        assert interval.dtype.kind in "f"
         np.testing.assert_array_equal(interval.to_numpy(), np.array([np.nan, np.nan]))
 
         # Test invalid sampling interval
@@ -409,13 +409,13 @@ class TestEnsureSampleIntervalInSeconds:
         # Test only whole numbers and NaN
         sample_interval = np.array([4.0, np.nan])
         interval = ensure_sample_interval_in_seconds(sample_interval)
-        assert interval.dtype.kind in ("f")
+        assert interval.dtype.kind in "f"
         np.testing.assert_array_equal(interval, np.array([4.0, np.nan], dtype=float))
 
         # Test only NaN
         sample_interval = np.array([np.nan, np.nan])
         interval = ensure_sample_interval_in_seconds(sample_interval)
-        assert interval.dtype.kind in ("f")
+        assert interval.dtype.kind in "f"
         np.testing.assert_array_equal(interval, np.array([np.nan, np.nan]))
 
         # Test invalid sampling interval
