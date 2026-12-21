@@ -1935,7 +1935,7 @@ def plot_dsd_params_relationships(df, add_nt=False, log_step=0.05, dpi=300):
     if add_nt:
         ylim = axes[4, 0].get_ylim()
         yticks = axes[4, 0].get_yticks()
-        yticks = yticks[(yticks <= 20_000)]
+        yticks = yticks[yticks <= 20_000]
         axes[4, 0].set_yticks(yticks)
         axes[4, 0].set_ylim(*ylim)
 
@@ -4483,14 +4483,14 @@ def plot_kinetic_energy_relationships(df):
     # Clear overlapping ticks between ax11 and ax21
     ylim = ax21.get_ylim()
     yticks = ax21.get_yticks()
-    yticks = yticks[(yticks <= 5000)]
+    yticks = yticks[yticks <= 5000]
     ax21.set_yticks(yticks)
     ax21.set_ylim(*ylim)
 
     # Clear overlapping ticks between ax11 and ax21
     ylim = ax22.get_ylim()
     yticks = ax22.get_yticks()
-    yticks = yticks[(yticks <= 5000)]
+    yticks = yticks[yticks <= 5000]
     ax22.set_yticks(yticks)
     ax22.set_ylim(*ylim)
 
