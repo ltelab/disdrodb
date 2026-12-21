@@ -715,7 +715,8 @@ def validate_all_product_yaml_files(products_configs_dir):
                         validator_class(**custom_product_options)
                     except Exception as e:
                         error_msg = (
-                            f"{product}/{sensor_name}/{temporal_resolution} configuration validation failed:\n" f"{e}"
+                            f"{product}/{sensor_name}/{temporal_resolution} configuration validation failed:\n"
+                            f"{e}"
                         )
                         validation_errors.append(error_msg)
 
