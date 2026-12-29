@@ -44,11 +44,11 @@ dependencies = [
     "numpy",
     "scipy",
 	"dask[distributed]",
-	"xarray",
+	"xarray>=2026.9.0",
     "numbagg",
     "bottleneck",
     "flox",
-    "matplotlib",
+    "matplotlib>=3.11",
     "pycolorbar",
 
 ]

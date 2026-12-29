@@ -149,15 +149,13 @@ def _check_metadata_sensor_name(metadata):
 #### Geolocation Checks
 
 
-def _check_lonlat_type(longitude, latitude):
+def _check_geolocation_type(value, name):
     # Check type validity
-    if isinstance(longitude, str):
-        raise TypeError("longitude is not defined as numeric.")
-    if isinstance(latitude, str):
-        raise TypeError("latitude is not defined as numeric.")
+    if isinstance(value, str):
+        raise TypeError(f"{name} is not defined as numeric.")
     # Check is not none
-    if isinstance(longitude, type(None)) or isinstance(latitude, type(None)):
-        raise ValueError("Unspecified longitude and latitude coordinates.")
+    if isinstance(value, type(None)):
+        raise ValueError(f"Unspecified {name} coordinates.")
 
 
 def _check_lonlat_validity(longitude, latitude, raise_error_if_unknown=True):
@@ -176,9 +174,14 @@ def check_station_metadata_geolocation(metadata, raise_error_if_unknown=True) ->
     # Get longitude, latitude and platform type
     longitude = metadata.get("longitude")
     latitude = metadata.get("latitude")
+    altitude = metadata.get("altitude")
     platform_type = metadata.get("platform_type")
+
     # Check type validity
-    _check_lonlat_type(longitude=longitude, latitude=latitude)
+    _check_geolocation_type(value=latitude, name="latitude")
+    _check_geolocation_type(value=longitude, name="longitude")
+    _check_geolocation_type(value=altitude, name="altitude")
+
     # Check value validity
     # - If mobile platform
     if platform_type == "mobile":

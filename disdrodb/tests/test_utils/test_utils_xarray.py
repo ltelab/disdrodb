@@ -180,6 +180,16 @@ class TestDefineDataarrayFillValue:
         result = define_dataarray_fill_value(da)
         assert result is dtypes.NA
 
+    @pytest.mark.parametrize("kind", ["datetime64", "timedelta64"])
+    @pytest.mark.parametrize("unit", ["s", "ms", "us", "ns"])
+    def test_time_fill_value_preserves_dtype(self, kind, unit):
+        """Return a NaT scalar with the same time unit as the DataArray."""
+        da = xr.DataArray(np.array([0, 1], dtype=f"{kind}[{unit}]"))
+        result = define_dataarray_fill_value(da)
+        assert np.isscalar(result)
+        assert np.isnat(result)
+        assert result.dtype == da.dtype
+
     def test_integer_dtype_uses_attrs_fillvalue(self):
         """Use _FillValue from attrs for integer dtype DataArray."""
         da = xr.DataArray(np.array([1, 2, 3], dtype=np.int32))

@@ -439,14 +439,14 @@ def test_remove_rows_with_missing_time():
     df = pd.DataFrame({"time": time})
 
     # Add Nat value to a single rows of the time column
-    df.loc[0, "time"] = np.datetime64("NaT")
+    df.loc[0, "time"] = pd.NaT
     # Test it remove the invalid timestep
     valid_df = remove_rows_with_missing_time(df)
     assert len(valid_df) == n_rows - 1
     assert not np.any(valid_df["time"].isna())
 
     # Add only Nat value
-    df["time"] = np.repeat([np.datetime64("NaT")], n_rows).astype("M8[s]")
+    df["time"] = np.full(n_rows, "NaT", dtype="datetime64[s]")
 
     # Test it raise an error if no valid timesteps left
     with pytest.raises(ValueError):
@@ -488,7 +488,7 @@ def test_drop_timesteps():
     # Create an array of datetime values for the time column
     # - Add also a NaT
     time = pd.date_range(start="2023-01-01 00:00:00", end="2023-01-01 01:00:00", freq="1 min").to_numpy().copy()
-    time[0] = np.datetime64("NaT")
+    time[0] = "NaT"
 
     # Create a random array for the dummy column
     dummy = np.random.rand(len(time) - n)

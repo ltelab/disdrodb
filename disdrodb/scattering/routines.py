@@ -1030,7 +1030,7 @@ def get_model_radar_parameters(
     permittivity_model = check_permittivity_model(permittivity_model)
 
     # Create DataArray with PSD parameters
-    da_parameters = ds_parameters.to_array(dim="psd_parameters")
+    da_parameters = ds_parameters.to_dataarray(dim="psd_parameters")
 
     # Load scattering table
     # - If scatter not available (because pytmatrix simulation fail),

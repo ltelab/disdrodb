@@ -2147,7 +2147,7 @@ class TestKineticEnergyVariables:
                 "measured_velocity": xr.ones_like(ds["drop_number"]) * ds["velocity_bin_center"],
                 "theoretical_velocity": xr.ones_like(ds["drop_number"]) * ds["fall_velocity"],
             },
-        ).to_array(dim="velocity_method")
+        ).to_dataarray(dim="velocity_method")
 
         # Calculate using drop_number
         ds_output = get_kinetic_energy_variables_from_drop_number(

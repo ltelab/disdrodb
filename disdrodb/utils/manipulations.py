@@ -1079,9 +1079,8 @@ def remap_to_diameter(
         Original diameter dimension.
     new_dim : str
         Name of output diameter dimension.
-    method : str or callable.
-        Interpolation method used for remapping.
-        Valid options are: "linear", "pchip".
+    method : str
+        Interpolation method used for remapping. Choose ``"linear"`` or ``"pchip"``.
 
     Returns
     -------

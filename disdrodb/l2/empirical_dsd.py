@@ -1906,7 +1906,7 @@ def get_kinetic_energy_variables(
         - KED: Kinetic Energy per unit rainfall Depth [J·m⁻²·mm⁻¹]. Typical values range between 0 and 40 J·m⁻²·mm⁻¹.
         - KEF: Kinetic Energy Flux [J·m⁻²·h⁻¹]. Typical values range between 0 and 5000 J·m⁻²·h⁻¹.
 
-        KEF is related to the KED by the rain rate: KED = KEF/R .
+        ``KEF`` is related to the KED by the rain rate ``R``: ``KED = KEF / R``.
 
     """
     # Check velocity DataArray does not have a velocity dimension
@@ -1985,7 +1985,8 @@ def get_kinetic_energy_variables_from_drop_number(
         - TKE: Total Kinetic Energy [J/m2]
         - KED: Kinetic Energy per unit rainfall Depth [J·m⁻²·mm⁻¹]. Typical values range between 0 and 40 J·m⁻²·mm⁻¹.
         - KEF: Kinetic Energy Flux [J·m⁻²·h⁻¹]. Typical values range between 0 and 5000 J·m⁻²·h⁻¹.
-        KEF is related to the KED by the rain rate: KED = KEF/R .
+
+        For rain rate ``R``, the relationship is ``KED = KEF / R``.
 
     Notes
     -----
@@ -2076,7 +2077,7 @@ def bringi_nw_dm_classification(Dm, Nw):
 
     Returns
     -------
-    xr.DataArray
+    xarray.DataArray
         0 = invalid / no rain
         1 = stratiform
         2 = convective

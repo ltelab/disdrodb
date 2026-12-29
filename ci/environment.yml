@@ -15,11 +15,11 @@ dependencies:
   - numpy
   - scipy
   - dask[distributed]
-  - xarray
+  - xarray>=2026.9.0
   - bottleneck
   - flox
   - tectonic
-  - matplotlib-base
+  - matplotlib-base>=3.11
   - pycolorbar
   # Pytmatrix
   - gfortran

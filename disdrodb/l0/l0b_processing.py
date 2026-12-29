@@ -469,7 +469,10 @@ def generate_l0b(
 
 
 def set_geolocation_coordinates(ds, metadata):
-    """Add geolocation coordinates to dataset."""
+    """Add geolocation coordinates to dataset.
+
+    It removes geolocation coordinates from the metadata dictionary !
+    """
     # Assumption
     # - If coordinate is present in L0A, overrides the one specified in the attributes
     # - If a station is fixed, discard the coordinates in the DISDRODB reader !

@@ -533,7 +533,7 @@ def validate_l2m_model_configs(products_configs_dir: str):
 
     Raises
     ------
-    pydantic.ValidationError
+    ValueError
         If any L2M model configuration is invalid.
     """
     # Get all L2M model configuration files
@@ -651,8 +651,8 @@ def validate_all_product_yaml_files(products_configs_dir):
 
     Raises
     ------
-    pydantic.ValidationError
-        If any YAML file validation fails with detailed information.
+    ValueError
+        If any product configuration is invalid. The message lists all validation failures.
     """
     # Define product validators mapping
     product_global_validators = {

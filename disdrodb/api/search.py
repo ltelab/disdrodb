@@ -373,7 +373,6 @@ def available_stations(
         - 'warn'  : emit a warning, then ignore invalid entries
         - 'ignore': silently drop invalid entries
 
-
     data_archive_dir : str or Path-like, optional
         Path to the root of the local DISDRODB Data Archive.
         Required only if ``product`` is specified.
@@ -381,17 +380,16 @@ def available_stations(
     metadata_archive_dir : str or Path-like, optional
         Path to the root of the DISDRODB Metadata Archive.
         If None, the default metadata base directory is used. Default is None.
-    **product_kwargs : dict, optional
-        Additional arguments required for some products.
-        It must be specified only for product L1, L2E and L2M products !
-        For L1, L2E and L2M products, ``temporal_resolution`` is required.
-        For L2M product, ``model_name`` is required.
+    **filter_kwargs : dict, optional
+        Filters for station metadata and product data. When checking for available
+        L1, L2E or L2M data, specify ``temporal_resolution``. For L2M, also
+        specify ``model_name``.
 
     Returns
     -------
     list
         If ``return_tuple=True``, return a list of tuples ``(data_source, campaign_name, station_name)``.
-        If ``return_tuple=True``, return a list of station names.
+        If ``return_tuple=False``, return a list of station names.
 
     Examples
     --------

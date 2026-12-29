@@ -396,7 +396,8 @@ class TestBeardFallVelocity:
             ds_env=ds_env,
         )
         assert fall_velocity > 0
-        assert pytest.approx(fall_velocity, abs=0.001) == 6.656
+        assert isinstance(fall_velocity, xr.DataArray)
+        assert fall_velocity.item() == pytest.approx(6.656, abs=0.001)
 
     def test_retrieve_raindrop_beard_fall_velocity_with_pressure(self):
         """Test fall velocity retrieval with specified air pressure."""
@@ -420,4 +421,5 @@ class TestBeardFallVelocity:
             ds_env=ds_env,
         )
         assert fall_velocity > 0
-        assert pytest.approx(fall_velocity, abs=0.001) == 6.5006
+        assert isinstance(fall_velocity, xr.DataArray)
+        assert fall_velocity.item() == pytest.approx(6.5006, abs=0.001)

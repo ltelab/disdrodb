@@ -42,9 +42,6 @@ from disdrodb.utils.logger import (
 
 logger = logging.getLogger(__name__)
 
-pd.set_option("mode.chained_assignment", None)  # Avoid SettingWithCopyWarning
-# https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#evaluation-order-matters
-
 
 ####---------------------------------------------------------------------------.
 #### Raw file readers

@@ -883,7 +883,7 @@ def generate_l0c(ds, measurement_interval, ensure_variables_equality=True, logge
 
     See Also
     --------
-    generate_l0c_datasets
+    disdrodb.l0.l0c_processing.generate_l0c_datasets
 
     """
     measurement_interval = check_measurement_interval(measurement_interval)
