@@ -15,7 +15,7 @@ dependencies:
   - numpy
   - scipy
   - dask[distributed]
-  - xarray>=2026.12.0
+  - xarray>=2026.9.0
   - bottleneck
   - flox
   - tectonic
