@@ -1392,8 +1392,7 @@ def plot_normalized_dsd_density(df_dsd, x="D/D50", figsize=(3.4, 3.0), dpi=300):
         x_bins=np.arange(0, 4, 0.025),
         y_bins=log_arange(1e-5, 50, log_step=0.1, base=10),
     )
-    cmap = plt.get_cmap("Spectral_r").copy()
-    cmap.set_under(alpha=0)
+    cmap = plt.get_cmap("Spectral_r").with_extremes(under="none")
     norm = LogNorm(1, None)
 
     ds_stats = ds_stats.isel({"N(D)/Nw": ds_stats["N(D)/Nw"] > 0})
@@ -1426,8 +1425,7 @@ def plot_dsd_density(df_dsd, diameter_bin_edges, figsize=(3.4, 3.0), dpi=300):
         x_bins=diameter_bin_edges,
         y_bins=log_arange(0.1, 20_000, log_step=0.1, base=10),
     )
-    cmap = plt.get_cmap("Spectral_r").copy()
-    cmap.set_under(alpha=0)
+    cmap = plt.get_cmap("Spectral_r").with_extremes(under="none")
     norm = LogNorm(1, None)
     fig, ax = plt.subplots(1, 1, figsize=figsize, dpi=dpi)
     p = ds_stats["count"].plot.pcolormesh(x="D", y="N(D)", ax=ax, cmap=cmap, norm=norm, extend="max", yscale="log")
@@ -2490,8 +2488,7 @@ def plot_dmax_relationships(df, diameter_bin_edges, dmax="Dmax", diameter_max=10
         norm_vmax = define_lognorm_max_value(ds_stats_dmax_r["count"].max().item())
 
     # Define plotting parameters
-    cmap = plt.get_cmap("Spectral_r").copy()
-    cmap.set_under(alpha=0)
+    cmap = plt.get_cmap("Spectral_r").with_extremes(under="none")
     norm = LogNorm(1, norm_vmax)
 
     # Create figure with 2x2 subplots
@@ -2730,8 +2727,7 @@ def plot_A_R(
 
     # Define colormap and norm
     if cmap is None:
-        cmap = plt.get_cmap("Spectral_r").copy()
-        cmap.set_under(alpha=0)
+        cmap = plt.get_cmap("Spectral_r").with_extremes(under="none")
     norm = LogNorm(1, None) if norm is None else norm
 
     # Define ticks and ticklabels
@@ -2827,8 +2823,7 @@ def plot_A_Z(
 
     # Define colormap and norm
     if cmap is None:
-        cmap = plt.get_cmap("Spectral_r").copy()
-        cmap.set_under(alpha=0)
+        cmap = plt.get_cmap("Spectral_r").with_extremes(under="none")
     if norm is None:
         norm = LogNorm(1, None)
 
@@ -2952,8 +2947,7 @@ def plot_A_KDP(
 
     # Colormap & norm
     if cmap is None:
-        cmap = plt.get_cmap("Spectral_r").copy()
-        cmap.set_under(alpha=0)
+        cmap = plt.get_cmap("Spectral_r").with_extremes(under="none")
     if norm is None:
         norm = LogNorm(1, None)
 
@@ -3064,8 +3058,7 @@ def plot_R_Z(
 
     # Define colormap and norm
     if cmap is None:
-        cmap = plt.get_cmap("Spectral_r").copy()
-        cmap.set_under(alpha=0)
+        cmap = plt.get_cmap("Spectral_r").with_extremes(under="none")
     norm = LogNorm(1, None) if norm is None else norm
 
     # Define rain ticks and ticklabels
@@ -3174,8 +3167,7 @@ def plot_R_KDP(
 
     # Define colormap and norm
     if cmap is None:
-        cmap = plt.get_cmap("Spectral_r").copy()
-        cmap.set_under(alpha=0)
+        cmap = plt.get_cmap("Spectral_r").with_extremes(under="none")
     norm = LogNorm(1, None) if norm is None else norm
 
     # Set default title if not provided
@@ -3261,8 +3253,7 @@ def plot_ZDR_Z(
 
     # Define colormap and norm
     if cmap is None:
-        cmap = plt.get_cmap("Spectral_r").copy()
-        cmap.set_under(alpha=0)
+        cmap = plt.get_cmap("Spectral_r").with_extremes(under="none")
     norm = LogNorm(1, None) if norm is None else norm
 
     # Define symbols
@@ -3368,8 +3359,7 @@ def plot_KDP_Z(
 
     # Colormap & norm
     if cmap is None:
-        cmap = plt.get_cmap("Spectral_r").copy()
-        cmap.set_under(alpha=0)
+        cmap = plt.get_cmap("Spectral_r").with_extremes(under="none")
     if norm is None:
         norm = LogNorm(1, None)
 
@@ -3478,8 +3468,7 @@ def plot_ADP_KDP_ZDR(
 
     # Colormap & norm
     if cmap is None:
-        cmap = plt.get_cmap("Spectral_r").copy()
-        cmap.set_under(alpha=0)
+        cmap = plt.get_cmap("Spectral_r").with_extremes(under="none")
     if norm is None:
         norm = LogNorm(1, None)
 
@@ -3555,8 +3544,7 @@ def plot_A_KDP_ZDR(
 
     # Colormap & norm
     if cmap is None:
-        cmap = plt.get_cmap("Spectral_r").copy()
-        cmap.set_under(alpha=0)
+        cmap = plt.get_cmap("Spectral_r").with_extremes(under="none")
     if norm is None:
         norm = LogNorm(1, None)
 
@@ -3636,8 +3624,7 @@ def plot_KDP_Z_ZDR(
 
     # Colormap & norm
     if cmap is None:
-        cmap = plt.get_cmap("Spectral_r").copy()
-        cmap.set_under(alpha=0)
+        cmap = plt.get_cmap("Spectral_r").with_extremes(under="none")
     if norm is None:
         norm = LogNorm(1, None)
 
@@ -3728,8 +3715,7 @@ def plot_KED_R(
 
     # Define colormap and norm
     if cmap is None:
-        cmap = plt.get_cmap("Spectral_r").copy()
-        cmap.set_under(alpha=0)
+        cmap = plt.get_cmap("Spectral_r").with_extremes(under="none")
     norm = LogNorm(1, None) if norm is None else norm
 
     # Set default title if not provided
@@ -3843,8 +3829,7 @@ def plot_KEF_R(
 
     # Define colormap and norm
     if cmap is None:
-        cmap = plt.get_cmap("Spectral_r").copy()
-        cmap.set_under(alpha=0)
+        cmap = plt.get_cmap("Spectral_r").with_extremes(under="none")
     norm = LogNorm(1, None) if norm is None else norm
 
     # Set default title if not provided
@@ -3953,8 +3938,7 @@ def plot_KEF_Z(
 
     # Define colormap and norm
     if cmap is None:
-        cmap = plt.get_cmap("Spectral_r").copy()
-        cmap.set_under(alpha=0)
+        cmap = plt.get_cmap("Spectral_r").with_extremes(under="none")
     norm = LogNorm(1, None) if norm is None else norm
 
     # Define symbols
@@ -4061,8 +4045,7 @@ def plot_TKE_Z(
 
     # Define colormap and norm
     if cmap is None:
-        cmap = plt.get_cmap("Spectral_r").copy()
-        cmap.set_under(alpha=0)
+        cmap = plt.get_cmap("Spectral_r").with_extremes(under="none")
     norm = LogNorm(1, None) if norm is None else norm
 
     # Set default title if not provided

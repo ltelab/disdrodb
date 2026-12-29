@@ -19,7 +19,7 @@ dependencies:
   - bottleneck
   - flox
   - tectonic
-  - matplotlib-base
+  - matplotlib-base>3.11
   - pycolorbar
   # Pytmatrix
   - gfortran

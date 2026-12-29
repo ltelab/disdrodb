@@ -77,8 +77,7 @@ def plot_normalized_dsd_and_ngg_fits(
 ):
     """Plot normalized DSD and fitted NormalizedGeneralizedGammaPSD."""
     # Define colormap and norm
-    cmap = plt.get_cmap(cmap)
-    cmap.set_under(alpha=0)
+    cmap = plt.get_cmap(cmap).with_extremes(under="none")
     if norm is None:
         norm = LogNorm(1, None)
 

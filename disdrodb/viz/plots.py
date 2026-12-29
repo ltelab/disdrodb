@@ -514,9 +514,7 @@ def get_cmap_alpha(vmin=0, vmax=1, color=(1, 1, 1)):
     colors[:, 1] = color[1]
     colors[:, 2] = color[2]
     colors[:, 3] = np.linspace(vmin, vmax, 256)  # # Set alpha channel
-    cmap_alpha = plt.matplotlib.colors.ListedColormap(colors)
-    cmap_alpha.set_bad((0, 0, 0, 0))
-    return cmap_alpha
+    return plt.matplotlib.colors.ListedColormap(colors, bad="none")
 
 
 def ensure_numeric_dimension_coordinate(da, dim, new_dim="sample_index"):
@@ -922,8 +920,7 @@ def plot_dsd_quicklook(
     # ------------------------------------------------------------------------.
     # Colormap & normalization
     if cmap is None:
-        cmap = plt.get_cmap("Spectral_r").copy()
-        cmap.set_under("none")
+        cmap = plt.get_cmap("Spectral_r").with_extremes(under="none")
     if norm is None:
         norm = LogNorm(vmin=1, vmax=10_000)
 
@@ -1675,8 +1672,7 @@ def plot_spectrum(
 
     # Define cmap and norm
     if cmap is None:
-        cmap = plt.get_cmap("Spectral_r").copy()
-        cmap.set_under("none")
+        cmap = plt.get_cmap("Spectral_r").with_extremes(under="none")
 
     if norm is None:
         norm = LogNorm(vmin=1, vmax=None) if drop_number.sum() > 0 else None
