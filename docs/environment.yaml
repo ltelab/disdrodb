@@ -7,7 +7,7 @@ dependencies:
   - pyarrow
   - pandas
   - dask
-  - xarray
+  - xarray>=2023.11.0
   - jupyter
   - pydantic>=2.0.0
   - cartopy

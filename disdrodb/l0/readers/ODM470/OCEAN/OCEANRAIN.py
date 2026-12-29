@@ -45,7 +45,7 @@ def reader(
 
     # Retrieve raw spectrum
     bins = "bin" + np.arange(1, 129).astype(str)
-    raw_spectrum = ds_r[bins].to_array(dim="diameter_bin_center")
+    raw_spectrum = ds_r[bins].to_dataarray(dim="diameter_bin_center")
     ds_r["raw_spectrum"] = raw_spectrum.transpose("time", ...)
     ds_r = ds_r.drop_vars(bins)
 

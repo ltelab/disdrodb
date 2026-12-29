@@ -73,7 +73,7 @@ def define_velocity_array(ds, spectrum="drop_number"):
                 "theoretical_velocity": xr.ones_like(drop_number) * ds["fall_velocity"],
                 "measured_velocity": xr.ones_like(drop_number) * ds["velocity_bin_center"],
             },
-        ).to_array(dim="velocity_method")
+        ).to_dataarray(dim="velocity_method")
     else:
         velocity = ds["fall_velocity"]
     return velocity
