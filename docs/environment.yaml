@@ -7,7 +7,8 @@ dependencies:
   - pyarrow
   - pandas
   - dask
-  - xarray>=2023.11.0
+  - xarray>=2026.9.0
+  - matplotlib-base>=3.11
   - jupyter
   - pydantic>=2.0.0
   - cartopy
@@ -20,5 +21,3 @@ dependencies:
   - sphinx-mdinclude==0.5.3
   - sphinx-gallery
   - docutils
-  - pip:
-      - git+https://github.com/ltelab/disdrodb.git

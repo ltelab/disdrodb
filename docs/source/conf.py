@@ -6,20 +6,18 @@
 
 # -- Path setup --------------------------------------------------------------
 
-# If extensions (or modules to document with autodoc) are in another directory,
-# add these directories to sys.path here. If the directory is relative to the
-# documentation root, use os.path.abspath to make it absolute, like shown here.
-#
+import inspect
 import os
 import shutil
 import sys
-import inspect
-import disdrodb
+from pathlib import Path
 
-# sys.path.insert(0, os.path.abspath(".."))
-sys.path.insert(0, os.path.abspath("../.."))
-sys.path.insert(0, os.path.join(os.path.abspath("../.."), "disdrodb"))
+source_dir = Path(__file__).resolve().parent
+repo_root = source_dir.parents[1]
 
+# Prefer this checkout even if the environment contains another DISDRODB installation.
+sys.path.insert(0, str(repo_root))
+import disdrodb  # noqa: E402
 
 # -- Project information -----------------------------------------------------
 
@@ -28,13 +26,9 @@ copyright = "LTE - Environmental Remote Sensing Lab - EPFL"
 author = "LTE - Environmental Remote Sensing Lab - EPFL"
 
 
-# Copy tutorial notebook
-root_path = os.path.dirname(os.path.dirname(os.getcwd()))
-filenames = ["reader_preparation.ipynb"]
-for filename in filenames:
-    in_path = os.path.join(root_path, "tutorials", filename)
-    out_path = os.path.join(os.getcwd(), "tutorials", filename)
-    shutil.copyfile(in_path, out_path)
+# Copy the tutorial from the same checkout as the API documentation.
+notebook = Path("tutorials/reader_preparation.ipynb")
+shutil.copyfile(repo_root / notebook, source_dir / notebook)
 
 
 # -- General configuration ---------------------------------------------------
@@ -150,27 +144,22 @@ html_css_files = ["code-labels.css"]
 # -- Automatically run apidoc to generate rst from code ----------------------
 # https://github.com/readthedocs/readthedocs.org/issues/1139
 def run_apidoc(_):
+    """Generate the API pages from the local package."""
     from sphinx.ext.apidoc import main
 
-    sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
-    cur_dir = os.path.abspath(os.path.dirname(__file__))
-
-    module_dir = os.path.join(cur_dir, "..", "..", "disdrodb")
-    output_dir = os.path.join(cur_dir, "api")
-    exclude = [os.path.join(module_dir, "tests")]
-    main(["-f", "-o", output_dir, module_dir, *exclude])
+    module_dir = repo_root / "disdrodb"
+    main(["-f", "-o", str(source_dir / "api"), str(module_dir), str(module_dir / "tests")])
 
 
 def setup(app):
+    """Generate API pages before Sphinx reads the source files."""
     app.connect("builder-inited", run_apidoc)
 
 
 # Function to resolve source code links for `linkcode`
 # adapted from NumPy, Pandas implementations
 def linkcode_resolve(domain, info):
-    """
-    Determine the URL corresponding to Python object
-    """
+    """Return the GitHub source URL for a Python object."""
     if domain != "py":
         return None
 
@@ -208,14 +197,7 @@ def linkcode_resolve(domain, info):
     except OSError:
         lineno = None
 
-    if lineno:
-        linespec = f"#L{lineno}-L{lineno + len(source) - 1}"
-    else:
-        linespec = ""
-
+    linespec = f"#L{lineno}-L{lineno + len(source) - 1}" if lineno else ""
     fn = os.path.relpath(fn, start=os.path.dirname(disdrodb.__file__))
-
-    if "+" in disdrodb.__version__:
-        return f"https://github.com/ltelab/disdrodb/blob/main/disdrodb/{fn}{linespec}"
-    else:
-        return f"https://github.com/ltelab/disdrodb/blob/" f"v{disdrodb.__version__}/disdrodb/{fn}{linespec}"
+    ref = "main" if "+" in disdrodb.__version__ else f"v{disdrodb.__version__}"
+    return f"https://github.com/ltelab/disdrodb/blob/{ref}/disdrodb/{fn}{linespec}"
