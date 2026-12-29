@@ -220,11 +220,10 @@ def define_dataarray_fill_value(da):  # noqa: PLR0911
         return ""
     if np.issubdtype(da.dtype, np.floating):
         return dtypes.NA
-    if np.issubdtype(da.dtype, np.datetime64):
-        return np.datetime64("NaT")
-    if np.issubdtype(da.dtype, np.timedelta64):
-        return np.timedelta64("NaT")
-    if np.issubdtype(da.dtype, np.integer):  # datetime and timedelta are subtype of integer !
+    if np.issubdtype(da.dtype, np.datetime64) or np.issubdtype(da.dtype, np.timedelta64):
+        # Preserve the array's time unit and return a NumPy scalar.
+        return np.array("NaT", dtype=da.dtype)[()]
+    if np.issubdtype(da.dtype, np.integer):
         if "_FillValue" in da.attrs:
             return da.attrs["_FillValue"]
         if "_FillValue" in da.encoding:

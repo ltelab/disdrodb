@@ -450,8 +450,8 @@ def group_files_by_temporal_partitions(
     block_ends = np.array([p["end_time"] for p in temporal_partitions]).astype("M8[s]")
 
     # Add optional offset to blocks' starts/ends (e.g. for resampling)
-    block_starts = block_starts + block_starts_offset
-    block_ends = block_ends + block_ends_offset
+    block_starts = block_starts + np.asarray(block_starts_offset, dtype="timedelta64[s]")
+    block_ends = block_ends + np.asarray(block_ends_offset, dtype="timedelta64[s]")
 
     # Map filepaths to corresponding time blocks
     list_event_info = _map_files_to_blocks(files_start_time, files_end_time, filepaths, block_starts, block_ends)
