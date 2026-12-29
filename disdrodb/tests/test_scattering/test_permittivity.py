@@ -62,12 +62,31 @@ class TestGetRefractiveIndex:
         expected = get_refractive_index(np.array([scalar]), frequency=frequency, permittivity_model=model)[0]
         assert np.isclose(result, expected, rtol=1e-6, atol=1e-6)
 
-    @pytest.mark.filterwarnings("ignore:invalid value encountered in scalar divide:RuntimeWarning")
-    def test_nan_propagation(self, model):
-        """Test get_refractive_index returns NaN when input temperature is NaN."""
-        frequency = 5.6
-        result = get_refractive_index(np.nan, frequency=frequency, permittivity_model=model)
+    @pytest.mark.filterwarnings("error::RuntimeWarning")
+    @pytest.mark.parametrize(("temperature", "frequency"), [(np.nan, 5.6), (20.0, np.nan)])
+    def test_nan_propagation(self, model, temperature, frequency):
+        """Test missing temperature or frequency propagates without warnings."""
+        result = get_refractive_index(temperature, frequency=frequency, permittivity_model=model)
         assert np.isnan(result), f"Expected NaN for model {model}, got {result}"
+
+    @pytest.mark.filterwarnings("error::RuntimeWarning")
+    @pytest.mark.parametrize("backend", ["numpy", "xarray", "dask"])
+    def test_mixed_nan_propagation(self, model, backend):
+        """Test missing values leave valid refractive indices unchanged."""
+        temperature = np.array([20.0, np.nan])
+        if backend != "numpy":
+            temperature = xr.DataArray(temperature, dims="temperature")
+        if backend == "dask":
+            temperature = temperature.chunk({"temperature": 1})
+
+        result = get_refractive_index(temperature, frequency=5.6, permittivity_model=model)
+        if backend == "dask":
+            assert result.chunks is not None
+            result = result.compute()
+        expected = get_refractive_index(20.0, frequency=5.6, permittivity_model=model)
+        assert np.isclose(result[0], expected)
+        assert np.isnan(result[1].real)
+        assert np.isnan(result[1].imag)
 
     def test_xarray_broadcasting_temperature_frequency(self, model):
         """Test get_refractive_index broadcasts temperature and frequency DataArrays to combined dims."""
@@ -159,7 +178,7 @@ class TestGetRefractiveIndexFunction:
         func = get_refractive_index_function(model)
         assert callable(func), f"Expected callable for model {model}, got {type(func)}"
 
-    @pytest.mark.filterwarnings("ignore:invalid value encountered in scalar divide:RuntimeWarning")
+    @pytest.mark.filterwarnings("error::RuntimeWarning")
     @pytest.mark.parametrize("model", available_permittivity_models())
     def test_callable_nan_propagation(self, model):
         """Test refractive index model functions propagate NaN inputs."""

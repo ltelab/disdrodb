@@ -19,8 +19,6 @@
 import numpy as np
 import xarray as xr
 
-from disdrodb.utils.warnings import suppress_warnings
-
 # Definitions
 # - Complex_refractive_index: m
 # - Complex dielectric constant = complex relative permittivity: eps
@@ -188,6 +186,17 @@ def check_frequency_validity_range(frequency, vmin, vmax, permittivity_model):
     return frequency
 
 
+def _robust_sqrt(eps):
+    """Take the complex square root without evaluating it on missing values."""
+    # On Windows, taking the square root of a complex NaN can raise a RuntimeWarning.
+    if np.isscalar(eps):
+        return eps if np.isnan(eps) else np.sqrt(eps)
+    if isinstance(eps, xr.DataArray):
+        valid = eps.notnull()
+        return np.sqrt(eps.where(valid, 0)).where(valid, eps)
+    return np.sqrt(eps, out=eps.copy(), where=~np.isnan(eps))
+
+
 def get_rain_refractive_index_liebe1991_single(temperature, frequency):
     """Compute the complex refractive index according to the single Debye model of Liebe et al. (1991).
 
@@ -234,11 +243,13 @@ def get_rain_refractive_index_liebe1991_single(temperature, frequency):
     # Compute the complex dielectric constant (eq. 2)
     eps_1 = 0.066 * eps_0
     gamma_D = 20.27 + 146.5 * theta + 314 * theta**2
-    eps = (eps_0 - eps_1) / (1 - 1j * frequency / gamma_D) + eps_1
+    # Rationalize the Debye denominator to avoid complex division with NaN inputs.
+    ratio = frequency / gamma_D
+    relaxation = (eps_0 - eps_1) / (1 + ratio**2)
+    eps = eps_1 + relaxation + 1j * (relaxation * ratio)
 
-    # Compute the refractive index
-    m = np.sqrt(eps)
-    return m
+    # Retrieve the refractive index from the complex permittivity.
+    return _robust_sqrt(eps)
 
 
 def get_rain_refractive_index_liebe1991(temperature, frequency):
@@ -307,9 +318,8 @@ def get_rain_refractive_index_liebe1991(temperature, frequency):
 
     eps = eps_real + 1j * eps_imag
 
-    # Compute the refractive index
-    m = np.sqrt(eps)
-    return m
+    # Retrieve the refractive index from the complex permittivity.
+    return _robust_sqrt(eps)
 
 
 def get_rain_refractive_index_ellison2007(temperature, frequency):
@@ -381,10 +391,8 @@ def get_rain_refractive_index_ellison2007(temperature, frequency):
 
     eps = eps_real + 1j * eps_imag
 
-    # Compute the refractive index
-    with suppress_warnings():
-        m = np.sqrt(eps)  # on windows sqrt of eps=np.complex128(nan+nanj) raise warning
-    return m
+    # Retrieve the refractive index from the complex permittivity.
+    return _robust_sqrt(eps)
 
 
 def get_rain_refractive_index_turner2016(frequency, temperature):
@@ -474,9 +482,8 @@ def get_rain_refractive_index_turner2016(frequency, temperature):
 
     eps = eps_real + 1j * eps_imag
 
-    # Compute the refractive index
-    m = np.sqrt(eps)
-    return m
+    # Retrieve the refractive index from the complex permittivity.
+    return _robust_sqrt(eps)
 
 
 ####----------------------------------------------------------------------------------------
