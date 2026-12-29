@@ -107,26 +107,18 @@ def reader(
     df_data["raw_drop_average_velocity"] = ""
     df_data["raw_drop_number"] = ""
 
-    # Identify raw spectrum
-    df_raw_spectrum = df[df["TO_PARSE"].str.len() == 4545]
+    # Match raw spectra to integral records by time.
+    df_data = df_data.set_index("time")
+    spectra = df.loc[df["TO_PARSE"].str.len() == 4545].set_index("time")["TO_PARSE"]
+    if spectra.empty:
+        return df_data.reset_index()
 
-    # Derive raw drop arrays
-    df_split = df["TO_PARSE"].str.split(",", expand=True)
+    # Keep the 1024 drop counts together after the first 64 fields.
+    df_split = spectra.str.split(",", n=64, expand=True)
+    df_raw_spectrum = pd.DataFrame(index=spectra.index)
     df_raw_spectrum["raw_drop_concentration"] = df_split.iloc[:, :32].agg(",".join, axis=1)
     df_raw_spectrum["raw_drop_average_velocity"] = df_split.iloc[:, 32:64].agg(",".join, axis=1)
-    df_raw_spectrum["raw_drop_number"] = df_split.iloc[:, 64:].agg(",".join, axis=1)
-    df_raw_spectrum = df_raw_spectrum.drop(columns=["date", "TO_PARSE"])
-    del df_split
+    df_raw_spectrum["raw_drop_number"] = df_split.iloc[:, 64]
+    df_data.update(df_raw_spectrum)
 
-    # Add raw array
-    df = df_data.set_index("time")
-    df_raw_spectrum = df_raw_spectrum.set_index("time")
-
-    df.update(df_raw_spectrum)
-    del df_raw_spectrum
-
-    # Set back time as column
-    df = df.reset_index()
-
-    # Return the dataframe adhering to DISDRODB L0 standards
-    return df
+    return df_data.reset_index()

@@ -86,18 +86,15 @@ def reader(
     # Retrieve data
     idx = np.ones(len(df)).astype(bool)
     idx[0::33] = False
-    df_data = df[idx]
+    spectrum_rows = df.loc[idx, "TO_SPLIT"]
 
     # Check consistency (no missing rows)
     n_expected_data_rows = int(len(df_time) * 32)
-    if len(df_data) != n_expected_data_rows:
+    if len(spectrum_rows) != n_expected_data_rows:
         raise ValueError("Not same amount of timesteps and data.")
 
-    # Replace heterogeneous number of spaces with a single space
-    df_data["TO_SPLIT"] = df_data["TO_SPLIT"].str.replace(r" +", " ", regex=True).str.strip(" ")
-
-    # Retrieve arrays
-    arr = df_data["TO_SPLIT"].str.split(" ", expand=True).to_numpy()
+    # Split on whitespace without modifying the filtered rows.
+    arr = spectrum_rows.str.split(" ", expand=True).to_numpy()
     # Flatten by row and then reshape to n_timesteps x 1024
     arr = arr.flatten(order="C").reshape(len(df_time), 1024)
     # Then concat all the 1024 bins
