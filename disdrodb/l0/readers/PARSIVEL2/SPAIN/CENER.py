@@ -111,7 +111,7 @@ def reader(
     df_data = df_data.set_index("time")
     spectra = df.loc[df["TO_PARSE"].str.len() == 4545].set_index("time")["TO_PARSE"]
     if spectra.empty:
-        return df_data.reset_index()
+        raise ValueError("No spectra found.")
 
     # Keep the 1024 drop counts together after the first 64 fields.
     df_split = spectra.str.split(",", n=64, expand=True)
