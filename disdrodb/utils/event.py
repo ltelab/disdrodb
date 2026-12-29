@@ -126,22 +126,26 @@ def split_into_events(
 
     Examples
     --------
-    Threshold-based detection (numeric variable) (timesteps with N > 10)
+    Detect events where ``N`` exceeds 10.
+
     >>> events = list(split_into_events(ds, variable="N", threshold=10))
 
-    Boolean-based detection (precomputed mask)
+    Detect events using a boolean mask.
+
     >>> ds["is_rainy"] = (ds["R"] > 0.1) & (ds["Nbins"] > 2)
     >>> events = list(split_into_events(ds, variable="is_rainy"))
 
-    Sort by duration (longest first)
-    >>> for ds_event in split_into_events(ds, variable="N", threshold=10,
-                                          sortby="duration", sortby_order="decreasing")
+    Sort events by duration, longest first.
+
+    >>> for ds_event in split_into_events(ds, variable="N", threshold=10, sortby="duration"):
     ...     print(ds_event.time.values[0], ds_event.time.values[-1])
 
-    Sort by a custom scalar (e.g., maximum R during the event)
-    >>> sortby_func = lambda ds_event: float(ds_event["R"].max(dim="time").item())
-    >>> for ds_event in split_into_events(ds,  variable="N", threshold=10,
-                                       sortby=sortby_func, sortby_order="decreasing"):
+    Sort events by their maximum rain rate, highest first.
+
+    >>> def peak_rain_rate(ds_event):
+    ...     return float(ds_event["R"].max(dim="time").item())
+    ...
+    >>> for ds_event in split_into_events(ds, variable="N", threshold=10, sortby=peak_rain_rate):
     ...     print(float(ds_event["R"].max()))
     """
     # Sort dataset by time

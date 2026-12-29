@@ -78,6 +78,8 @@ nitpick_ignore = [
     ("py:class", "ConfigDict"),
     ("py:class", "Path-like"),
     ("py:class", "pytmatrix.Scatterer"),
+    # Autodoc lists this external base class for NoDatesSafeLoader.
+    ("py:class", "yaml.loader.SafeLoader"),
     # For traitlets docstrings
     ("py:class", "All"),
     ("py:class", "t.Any"),

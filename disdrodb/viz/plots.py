@@ -456,25 +456,24 @@ def get_dataset_dsd_variable_name(ds, variables=None):
 
 
 def get_dsd_variable(xr_obj, variable=None, diameter_dim=DIAMETER_DIMENSION):
-    """Return N(D), n(d) DataArray.
-
-    If N(D) or n(d) not available, derive n(d) from n(D,V).
+    """Return a drop size distribution as a DataArray.
 
     Parameters
     ----------
     xr_obj : xarray.Dataset or xarray.DataArray
         Input xarray object.
     variable : str, optional
-         Variable name to extract from the xarray object.
-        If xr_obj is a DataArray, will return the DataArray and its name directly'.
-        If xr_obj is a Dataset, if None, will search for candidate variables in order:
-        ['drop_number_concentration', 'drop_counts', 'raw_drop_counts',
-         'raw_particle_counts', 'raw_drop_concentration'].
+        Variable to extract from a Dataset. By default, use the first available
+        variable in ``DSD_VARIABLES``, falling back to ``raw_drop_number``.
+        This argument is ignored for DataArray inputs.
+    diameter_dim : str, optional
+        Name of the diameter dimension.
 
     Returns
     -------
-    tuple
-        (DataArray, variable_name)
+    xarray.DataArray
+        Drop size distribution. When ``raw_drop_number`` is selected from a Dataset,
+        the counts are summed over the velocity dimension if present.
     """
     if not isinstance(xr_obj, (xr.Dataset, xr.DataArray)):
         raise TypeError("Expecting xarray object as input.")
@@ -3273,14 +3272,11 @@ def plot_normalized_dsd_lines(
 
     Modes
     -----
-    1. If cat_var is None:
-      - all samples are plotted together
-      - optional sampling is applied to the full dataset before resampling
+    With ``cat_var=None``, all samples are plotted together. Optional sampling
+    applies to the full dataset before resampling.
 
-    2. If cat_var is provided:
-      - one line collection is plotted per category
-      - optional sampling is applied independently within each category
-        before resampling
+    When ``cat_var`` is provided, each category has its own line collection.
+    Optional sampling applies independently within each category before resampling.
     """
     legend_kwargs = {} if legend_kwargs is None else legend_kwargs
 

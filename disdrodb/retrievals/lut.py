@@ -217,7 +217,7 @@ class NearestNeighbourLUT1D:
 
             - If None: no distance masking is applied.
             - If float: points with distance > max_distance are set to NaN.
-            - If tuple (dx,): points are masked if |x - x_nearest| > dx.
+            - For a tuple ``(dx,)``, mask points where ``abs(x - x_nearest) > dx``.
 
             Default is None.
 
@@ -485,10 +485,11 @@ class NearestNeighbourLUT2D:
 
             - If None: no distance masking is applied.
             - If float: points with the selected distance > max_distance are set to NaN.
-            - If tuple (dx, dy): points are masked if |x - x_nearest| > dx OR |y - y_nearest| > dy.
+            - For a tuple ``(dx, dy)``, mask points where ``abs(x - x_nearest) > dx``
+              or ``abs(y - y_nearest) > dy``.
 
             Default is None.
-        distance : {"grid", "euclidean", "manhattan"}, optional
+        distance : str, optional
             Nearest-neighbour distance strategy.
 
             - "grid": snap x and y independently to their closest LUT coordinate.
@@ -614,9 +615,9 @@ class NearestNeighbourLUT2D:
 
         Parameters
         ----------
-        x : scalar
+        x : float
             x-coordinate of the query point.
-        y : scalar
+        y : float
             y-coordinate of the query point.
 
         Returns
